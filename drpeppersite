@@ -1,0 +1,239 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Menu, X, Facebook, Twitter, Instagram, Send } from 'lucide-react';
+
+// --- Components ---
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const navLinks = ['Home', 'About', 'Products', 'Contact'];
+
+  return (
+    <nav className="fixed w-full z-50 bg-drpepper/95 backdrop-blur-md text-cream py-4 shadow-xl">
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <motion.h1 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-3xl font-black tracking-tighter italic"
+        ) Dr Pepper </motion.h1>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex space-x-8 font-medium uppercase tracking-widest text-sm">
+          {navLinks.map((link) => (
+            <a key={link} href={`#${link.toLowerCase()}`} className="hover:text-red-400 transition-colors">
+              {link}
+            </a>
+          ))}
+        </div>
+
+        {/* Mobile Toggle */}
+        <div className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X /> : <Menu />}
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="md:hidden bg-drpepper p-6 flex flex-col space-y-4 text-center border-t border-burgundy"
+        >
+          {navLinks.map((link) => (
+            <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setIsOpen(false)} className="text-xl">
+              {link}
+            </a>
+          ))}
+        </motion.div>
+      )}
+    </nav>
+  );
+};
+
+const Hero = () => (
+  <section id="home" className="min-h-screen flex items-center justify-center bg-drpepper relative overflow-hidden pt-20">
+    <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-red-500 via-transparent to-transparent"></div>
+    <div className="max-w-7xl mx-auto px-6 text-center z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <h2 className="text-cream text-6xl md:text-9xl font-black uppercase mb-4 italic">One of a Kind</h2>
+        <p className="text-cream/80 text-lg md:text-2xl max-w-2xl mx-auto mb-8 font-light tracking-wide">
+          Est. 1885. The original recipe of 23 flavors that changed the world of soda forever.
+        </p>
+        <motion.a
+          href="#products"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="inline-block bg-cream text-drpepper px-10 py-4 rounded-full font-bold uppercase tracking-widest shadow-2xl hover:bg-white transition-all"
+        >
+          Explore Flavors
+        </motion.a>
+      </motion.div>
+    </div>
+  </section>
+);
+
+const About = () => (
+  <section id="about" className="py-24 bg-cream text-drpepper">
+    <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+      <div className="md:w-1/2">
+        <h3 className="text-5xl font-black mb-6 uppercase italic">The 23 Flavors</h3>
+        <p className="text-lg leading-relaxed mb-6">
+          Since its creation in Waco, Texas, Dr Pepper has maintained its secret blend of 23 unique flavors. 
+          It’s not a cola, it’s not a root beer—it’s a category of its own. 
+        </p>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="border-l-4 border-burgundy pl-4">
+            <p className="font-bold text-2xl italic">1885</p>
+            <p className="text-sm uppercase font-semibold">Established</p>
+          </div>
+          <div className="border-l-4 border-burgundy pl-4">
+            <p className="font-bold text-2xl italic">23</p>
+            <p className="text-sm uppercase font-semibold">Secret Flavors</p>
+          </div>
+        </div>
+      </div>
+      <div className="md:w-1/2 h-64 w-full bg-burgundy rounded-2xl flex items-center justify-center shadow-2xl">
+         <span className="text-cream font-black text-4xl italic opacity-50">EST. 1885</span>
+      </div>
+    </div>
+  </section>
+);
+
+const Products = () => {
+  const drinks = [
+    { name: "Original", desc: "The legendary blend.", color: "bg-burgundy" },
+    { name: "Diet Dr Pepper", desc: "All the taste, zero sugar.", color: "bg-zinc-400" },
+    { name: "Dr Pepper Zero", desc: "Modern zero-sugar perfection.", color: "bg-zinc-900" },
+  ];
+
+  return (
+    <section id="products" className="py-24 bg-carbon text-cream">
+      <div className="max-w-7xl mx-auto px-6">
+        <h3 className="text-center text-4xl font-black mb-16 uppercase italic">Our Lineup</h3>
+        <div className="grid md:grid-cols-3 gap-8">
+          {drinks.map((drink, idx) => (
+            <motion.div 
+              key={idx}
+              whileHover={{ y: -10 }}
+              className={`${drink.color} p-8 rounded-3xl text-center shadow-2xl border border-white/10`}
+            >
+              <div className="h-48 flex items-center justify-center mb-6">
+                 {/* Placeholder for Soda Can Visual */}
+                 <div className="w-16 h-40 bg-white/20 rounded-lg animate-pulse" />
+              </div>
+              <h4 className="text-2xl font-bold mb-2 uppercase">{drink.name}</h4>
+              <p className="text-white/70 mb-6">{drink.desc}</p>
+              <button className="border border-cream/50 px-6 py-2 rounded-full hover:bg-cream hover:text-carbon transition-all">View Details</button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Contact = () => (
+  <section id="contact" className="py-24 bg-drpepper text-cream">
+    <div className="max-w-xl mx-auto px-6 text-center">
+      <h3 className="text-4xl font-black mb-8 uppercase italic">Get In Touch</h3>
+      <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+        <input type="text" placeholder="Name" className="w-full p-4 rounded-xl bg-burgundy border border-white/10 focus:outline-none focus:border-cream" />
+        <input type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-burgundy border border-white/10 focus:outline-none focus:border-cream" />
+        <textarea placeholder="Message" rows="4" className="w-full p-4 rounded-xl bg-burgundy border border-white/10 focus:outline-none focus:border-cream"></textarea>
+        <motion.button 
+          whileHover={{ scale: 1.02 }}
+          className="w-full bg-cream text-drpepper py-4 rounded-xl font-bold flex items-center justify-center gap-2"
+        >
+          Send Message <Send size={18} />
+        </motion.button>
+      </form>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer className="bg-carbon py-12 border-t border-white/5 text-cream/50">
+    <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div className="text-center md:text-left">
+        <h4 className="text-2xl font-black text-cream italic mb-2">Dr Pepper</h4>
+        <p>© 2026 Dr Pepper/Seven Up, Inc.</p>
+      </div>
+      <div className="flex gap-6">
+        <Facebook className="cursor-pointer hover:text-cream" />
+        <Twitter className="cursor-pointer hover:text-cream" />
+        <Instagram className="cursor-pointer hover:text-cream" />
+      </div>
+    </div>
+  </footer>
+);
+
+function App() {
+  return (
+    <div className="selection:bg-cream selection:text-drpepper">
+      <Navbar />
+      <Hero />
+      <About />
+      <Products />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        burgundy: "#711324",
+        drpepper: "#4B0B16",
+        cream: "#F5F5DC",
+        carbon: "#1A1A1A",
+      },
+    },
+  },
+  plugins: [],
+};
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-carbon font-sans antialiased overflow-x-hidden;
+}
+{
+  "name": "dr-pepper-one-of-a-kind",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1"
+  }
+}
